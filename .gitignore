@@ -1,0 +1,27 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+target/
+
+# Node / React
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
+
+# Student / client data
+*.xlsx
+*.xls
+*.csv
