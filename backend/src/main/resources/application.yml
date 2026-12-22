@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: admitflow
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:admitflow}
+    username: ${POSTGRES_USER:admitflow_user}
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,info
