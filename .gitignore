@@ -25,3 +25,6 @@ Thumbs.db
 *.xlsx
 *.xls
 *.csv
+
+# Generated local classpath
+backend/classpath.txt
