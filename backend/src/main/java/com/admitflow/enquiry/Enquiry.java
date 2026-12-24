@@ -1,3 +1,4 @@
+
 package com.admitflow.enquiry;
 
 import com.admitflow.auth.StaffUser;
@@ -28,6 +29,9 @@ public class Enquiry {
 
     @Column(name = "student_phone", nullable = false, length = 20)
     private String studentPhone;
+
+    @Column(name = "parent_phone", length = 20)
+    private String parentPhone;
 
     @Column(name = "student_email", length = 255)
     private String studentEmail;
@@ -85,6 +89,13 @@ public class Enquiry {
     public String getStudentPhone() {
         return studentPhone;
     }
+     public String getParentPhone() {
+    return parentPhone;
+    }
+
+public void setParentPhone(String parentPhone) {
+    this.parentPhone = parentPhone;
+}
 
     public void setStudentPhone(String studentPhone) {
         this.studentPhone = studentPhone;

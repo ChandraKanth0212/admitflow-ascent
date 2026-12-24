@@ -9,19 +9,25 @@ public interface AdmissionRepository extends JpaRepository<Admission, Long> {
 
     List<Admission> findByInstitutionId(Long institutionId);
 
+    List<Admission> findByInstitutionIdOrderByCreatedAtDesc(
+            Long institutionId
+    );
+
     List<Admission> findByInstitutionIdAndAcademicSession(
-        Long institutionId,
-        String academicSession
+            Long institutionId,
+            String academicSession
     );
 
     Optional<Admission> findByInstitutionIdAndAdmissionNumber(
-        Long institutionId,
-        String admissionNumber
+            Long institutionId,
+            String admissionNumber
     );
 
     boolean existsByInstitutionIdAndAcademicSessionAndStudentPhone(
-        Long institutionId,
-        String academicSession,
-        String studentPhone
+            Long institutionId,
+            String academicSession,
+            String studentPhone
     );
+
+    boolean existsByEnquiry_Id(Long enquiryId);
 }

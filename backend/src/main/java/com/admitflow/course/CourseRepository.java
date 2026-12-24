@@ -11,7 +11,18 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     List<Course> findByInstitutionIdAndActiveTrue(Long institutionId);
 
-    Optional<Course> findByInstitutionIdAndCode(Long institutionId, String code);
+    Optional<Course> findByInstitutionIdAndCode(
+            Long institutionId,
+            String code
+    );
 
-    boolean existsByInstitutionIdAndCode(Long institutionId, String code);
+    boolean existsByInstitutionIdAndCode(
+            Long institutionId,
+            String code
+    );
+
+    Optional<Course> findByIdAndInstitutionIdAndActiveTrue(
+            Long id,
+            Long institutionId
+    );
 }

@@ -27,8 +27,13 @@ public class Institution {
     @Column(nullable = false)
     private boolean active = true;
 
-    @Column(name = "created_at", nullable = false)
-    private OffsetDateTime createdAt;
+    @Column(
+    name = "created_at",
+    nullable = false,
+    insertable = false,
+    updatable = false
+)
+private OffsetDateTime createdAt;
 
     protected Institution() {
     }

@@ -37,7 +37,14 @@ public class Course {
     private OffsetDateTime createdAt;
 
     protected Course() {
-    }
+}
+
+public Course(Institution institution, String name, String code) {
+    this.institution = institution;
+    this.name = name;
+    this.code = code;
+    this.active = true;
+}
 
     public Long getId() {
         return id;
