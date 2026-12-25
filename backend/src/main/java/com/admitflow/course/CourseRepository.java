@@ -21,6 +21,8 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
             String code
     );
 
+    Optional<Course> findByIdAndActiveTrue(Long id);
+
     Optional<Course> findByIdAndInstitutionIdAndActiveTrue(
             Long id,
             Long institutionId
