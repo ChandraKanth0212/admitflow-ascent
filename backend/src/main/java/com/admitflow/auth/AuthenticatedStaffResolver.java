@@ -35,6 +35,7 @@ public class AuthenticatedStaffResolver {
     @Transactional(readOnly = true)
     public StaffContext resolve(Authentication authentication) {
 
+        // Check whether the user is authenticated.
         if (authentication == null
                 || !authentication.isAuthenticated()
                 || authentication instanceof AnonymousAuthenticationToken) {
@@ -45,6 +46,7 @@ public class AuthenticatedStaffResolver {
             );
         }
 
+        // Expected identity format: institutionCode|email
         String[] parts = authentication.getName().split("\\|", 2);
 
         if (parts.length != 2
@@ -60,6 +62,7 @@ public class AuthenticatedStaffResolver {
         String institutionCode = parts[0].trim();
         String email = parts[1].trim().toLowerCase(Locale.ROOT);
 
+        // Find the active institution.
         Institution institution = institutionRepository
                 .findByCode(institutionCode)
                 .filter(Institution::isActive)
@@ -68,6 +71,7 @@ public class AuthenticatedStaffResolver {
                         "Invalid staff identity"
                 ));
 
+        // Find the active staff account within that institution.
         StaffUser staff = staffUserRepository
                 .findByInstitutionIdAndEmail(
                         institution.getId(),
@@ -79,6 +83,7 @@ public class AuthenticatedStaffResolver {
                         "Invalid staff identity"
                 ));
 
+        // Return the authenticated staff and tenant context.
         return new StaffContext(
                 staff.getId(),
                 institution.getId(),
