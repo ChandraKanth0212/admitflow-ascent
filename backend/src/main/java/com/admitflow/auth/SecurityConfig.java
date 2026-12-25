@@ -71,6 +71,7 @@ public class SecurityConfig {
                 ).permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/applications").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/applications/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/applications/*/documents").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(AbstractHttpConfigurer::disable)
