@@ -45,25 +45,27 @@ The platform is being developed with an emphasis on secure access, institution-l
 
 ## Project Structure
 
-```text
 AdmitFlow/
 ├── backend/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/
-│   │   │   └── resources/
-│   │   │       └── db/migration/
-│   │   └── test/
-│   └── pom.xml
-│
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/admitflow/
+│       │   │   ├── auth/
+│       │   │   ├── institution/
+│       │   │   ├── course/
+│       │   │   ├── enquiry/
+│       │   │   ├── application/
+│       │   │   ├── document/
+│       │   │   ├── admission/
+│       │   │   ├── eligibility/
+│       │   │   ├── scholarship/
+│       │   │   ├── allotment/
+│       │   │   └── import/
+│       │   └── resources/db/migration/
+│       └── test/java/com/admitflow/
 ├── frontend/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── lib/
-│   │   └── pages/
-│   └── package.json
-│
 ├── docker-compose.yml
+├── .github/workflows/ci.yml
 └── README.md
 ```
 
